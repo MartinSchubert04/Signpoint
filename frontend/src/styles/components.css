@@ -1,0 +1,153 @@
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+  will-change: transform;
+}
+
+.btn--primary {
+  color: white;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-primary-600));
+  box-shadow: 0 8px 20px rgba(255,122,0,.25);
+}
+.btn--primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255,122,0,.30); }
+.btn--primary:active { transform: translateY(0); }
+
+.btn--outline {
+  color: var(--color-primary-600);
+  background: #fff;
+  border: 1px solid var(--color-primary-100);
+  box-shadow: var(--shadow-sm);
+}
+.btn--outline:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn--outline:active { transform: translateY(0); }
+
+/* Spinner minimal */
+.spinner {
+  display: inline-block;
+  border: 2px solid rgba(0,0,0,.15);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  animation: spin .9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Tarjetas */
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .25s var(--ease), transform .25s var(--ease), border-color .25s var(--ease);
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: rgba(255,122,0,.18); }
+.card__header { padding: 16px 18px; font-weight: 600; }
+.card__body { padding: 18px; color: #374151; }
+
+/* Inputs */
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  outline: none;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.input:focus {
+  border-color: var(--color-primary-600);
+  box-shadow: 0 0 0 4px rgba(255,122,0,.10);
+}
+
+/* Chips / Badges */
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: var(--color-primary-100);
+  color: var(--color-primary-600);
+  font-weight: 600;
+}
+
+/* Nav (opcional) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(180%) blur(10px);
+  background: rgba(255,255,255,.7);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.navbar__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand__dot { width: 10px; height: 10px; background: var(--color-primary); border-radius: 999px; box-shadow: 0 0 0 6px rgba(255,122,0,.12); }
+
+.brand__logo {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+
+/* Estilo para el select tipo botón */
+.select-casino {
+  appearance: none;          /* Quita el estilo nativo del select */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-primary-600);
+  border-radius: var(--radius-md);
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+  width: 200px; /* o lo que quieras */
+}
+
+.select-casino:hover {
+  background-color: var(--color-primary-100);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.select-casino:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.25);
+}
+
+/* Icono de flecha personalizada */
+.select-casino-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.select-casino-wrapper::after {
+  content: "▼"; /* flecha hacia abajo */
+  position: absolute;
+  right: 12px;
+  top:50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-primary-600);
+}
+
